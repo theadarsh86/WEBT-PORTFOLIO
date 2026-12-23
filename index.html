@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adarsh Nandi - Web Technology Portfolio</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --primary: #0f172a;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 28px 20px;
+    border-bottom: 5px solid var(--accent);
+    position: relative;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 6px 0 0;
+    color: #94a3b8;
+    font-size: 0.95rem;
+  }
+  button.m {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 6px 10px;
+  }
+  #menu {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    background: #1e293b;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 4px 0 18px rgba(0,0,0,0.25);
+    padding-top: 12px;
+  }
+  #menu[hidden] { display: none; }
+  #menu .close-btn {
+    display: block;
+    width: 100%;
+    text-align: right;
+    background: none;
+    border: 0;
+    color: #e2e8f0;
+    font-size: 1.4rem;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  #menu button.n, #menu summary {
+    display: block;
+    width: 100%;
+    padding: 13px 22px;
+    border: 0;
+    background: none;
+    color: #e2e8f0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    list-style: none;
+  }
+  #menu summary:before { content: "▾ "; color: #60a5fa; }
+  #menu details button.n { padding-left: 40px; font-size: 0.95rem; }
+  #menu button.n:hover, #menu summary:hover { background: #334155; }
+  #menu button.n.on {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  main {
+    max-width: 760px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  h2 {
+    color: var(--primary);
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+  h2.spaced { margin-top: 32px; }
+  h3 {
+    color: var(--accent);
+    margin: 22px 0 8px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 4px;
+  }
+  h4 {
+    color: var(--primary);
+    margin: 18px 0 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  th {
+    background: var(--accent-light);
+    color: var(--primary);
+    width: 34%;
+  }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .chip {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #93c5fd;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .chip:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  @media (max-width: 600px) {
+    section { padding: 18px 16px; }
+    th, td { padding: 8px 10px; font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="m" id="open" aria-label="Menu">☰</button>
+  <h1>WEB TECHNOLOGY PORTFOLIO</h1>
+  <p>Adarsh Nandi • KLE Technological University</p>
+</header>
+
+<nav id="menu" hidden>
+  <button type="button" class="close-btn" id="close" aria-label="Close">✕</button>
+  <button type="button" class="n" data-p="home">Home</button>
+  <details open>
+    <summary>Learning</summary>
+    <button type="button" class="n" data-p="learn0">HTML</button>
+    <button type="button" class="n" data-p="learn1">CSS</button>
+    <button type="button" class="n" data-p="learn2">JavaScript</button>
+    <button type="button" class="n" data-p="learn3">DOM</button>
+    <button type="button" class="n" data-p="learn4">Forms</button>
+    <button type="button" class="n" data-p="learn5">Responsive Design</button>
+  </details>
+  <details open>
+    <summary>Evaluations</summary>
+    <button type="button" class="n" data-p="eval1">Evaluation 1</button>
+    <button type="button" class="n" data-p="eval2">Evaluation 2</button>
+    <button type="button" class="n" data-p="eval3">Evaluation 3</button>
+  </details>
+  <button type="button" class="n" data-p="skills">Skills</button>
+  <button type="button" class="n" data-p="project">Project: SafeTicket</button>
+</nav>
+
+<main>
+  <section id="home">
+    <h2>About Me</h2>
+    <table>
+      <tr><th>Name</th><td>Adarsh Nandi</td></tr>
+      <tr><th>Roll No</th><td>220</td></tr>
+      <tr><th>USN</th><td>01FE25BCS100</td></tr>
+      <tr><th>Division</th><td>B</td></tr>
+      <tr><th>Semester</th><td>3rd Semester, CSE</td></tr>
+      <tr><th>Course</th><td>Web Technology</td></tr>
+    </table>
+    <p>I am a Computer Science and Engineering student at KLE Technological University, Hubballi. I prefer understanding how systems work from first principles—starting from the raw structure of a web page up to full-stack server logic and databases.</p>
+
+    <h2 class="spaced">About This Portfolio</h2>
+    <p>This portfolio summarizes the core topics I covered during the Web Technology course, along with my three evaluations and my full-stack course project. Use the menu button on the top left or the quick links below to jump to any section.</p>
+    <div class="quick-nav">
+      <button type="button" class="chip" data-p="learn0">HTML</button>
+      <button type="button" class="chip" data-p="learn1">CSS</button>
+      <button type="button" class="chip" data-p="learn2">JavaScript</button>
+      <button type="button" class="chip" data-p="eval2">Node.js</button>
+      <button type="button" class="chip" data-p="eval3">React JS</button>
+      <button type="button" class="chip" data-p="project">SafeTicket Project</button>
+    </div>
+  </section>
+
+  <section id="skills" hidden>
+    <h2>Skills</h2>
+    <ul>
+      <li>Semantic HTML5 structure, tables, lists, and forms</li>
+      <li>CSS3 styling, Flexbox, Grid, and responsive media queries</li>
+      <li>Client-side JavaScript (ES6+), event handling, and DOM manipulation</li>
+      <li>Backend development with Node.js, Express.js, REST APIs, and middleware</li>
+      <li>Authentication and security fundamentals (JWT and bcrypt)</li>
+      <li>Component-based frontend architecture using React JS</li>
+      <li>Relational database modeling with MySQL</li>
+    </ul>
+  </section>
+
+  <section id="project" hidden>
+    <h2>Project: SafeTicket</h2>
+    <p>A secure ticket resale platform for movies and concerts with Buyer, Seller, and Admin roles.</p>
+
+    <h4>Problem Statement</h4>
+    <p>People who cannot attend a movie or concert often struggle to resell their tickets safely, while buyers face risks of overpriced scalping and fake tickets on unverified social media groups.</p>
+
+    <h4>Core Features</h4>
+    <ul>
+      <li><strong>Role-Based Access:</strong> Separate workflows for Buyers, Sellers, and Admins.</li>
+      <li><strong>Admin Verification:</strong> Admins review and verify listed tickets before buyers can see them.</li>
+      <li><strong>Automatic 80% Resale Cap:</strong> Resale prices are automatically calculated at <code>Original Price × 0.80</code> to stop scalping.</li>
+      <li><strong>Purchase Locking &amp; Escrow:</strong> Prevents double-booking when a buyer initiates checkout and tracks payment status safely.</li>
+      <li><strong>Relational Database:</strong> Uses MySQL to maintain users, listings, bookings, and verification states.</li>
+    </ul>
+
+    <h4>Tech Stack</h4>
+    <p>Built using React JS on the frontend, Node.js and Express.js for the backend API, JWT and bcrypt for authentication, and MySQL for data storage.</p>
+  </section>
+
+  <section id="learn0" hidden>
+    <h2>HTML</h2>
+    <p>HTML (HyperText Markup Language) defines the skeleton and meaning of a web page. Tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;table&gt;</code>, and <code>&lt;ul&gt;</code> tell the browser what role each piece of content plays.</p>
+    <p>Using semantic elements such as <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;section&gt;</code> keeps the code organized, improves accessibility, and makes styling much cleaner.</p>
+  </section>
+
+  <section id="learn1" hidden>
+    <h2>CSS</h2>
+    <p>CSS (Cascading Style Sheets) controls the visual layer—colors, typography, spacing, borders, and layout. Separating structure from presentation lets one stylesheet control multiple pages consistently.</p>
+    <p>With Flexbox and Grid, layouts adapt cleanly without fragile positioning. Consistent spacing and strong color contrast matter more than heavy decoration.</p>
+  </section>
+
+  <section id="learn2" hidden>
+    <h2>JavaScript</h2>
+    <p>JavaScript adds behavior and logic to a static page. It runs directly in the browser, allowing us to store data with <code>let</code> and <code>const</code>, write reusable functions, validate inputs, and respond to user actions.</p>
+    <p>Testing small changes step by step in the browser console makes debugging straightforward.</p>
+  </section>
+
+  <section id="learn3" hidden>
+    <h2>DOM</h2>
+    <p>The DOM (Document Object Model) is the browser's live tree representation of an HTML document. Every element is a node in that tree.</p>
+    <p>Through JavaScript, we can query nodes, listen for events like clicks or form submissions, change text or styles, and add or remove elements dynamically without reloading the page.</p>
+  </section>
+
+  <section id="learn4" hidden>
+    <h2>Forms</h2>
+    <p>HTML forms collect user input for logins, registrations, bookings, and searches. Every input should have a proper <code>&lt;label&gt;</code> and an appropriate <code>type</code> (such as <code>email</code>, <code>password</code>, or <code>number</code>).</p>
+    <p>Client-side validation improves user experience, while server-side validation is required for security and data integrity.</p>
+  </section>
+
+  <section id="learn5" hidden>
+    <h2>Responsive Design</h2>
+    <p>Responsive design ensures a single site works comfortably on phones, tablets, and desktops. Flexible widths (<code>%</code>, <code>max-width</code>), relative units, and CSS media queries let layouts stack and resize automatically.</p>
+    <p>Adding the viewport meta tag ensures mobile browsers scale the page properly.</p>
+  </section>
+
+  <section id="eval1" hidden>
+    <h2>Evaluation 1: HTML, CSS and JavaScript</h2>
+    <h3>Overview</h3>
+    <p>This evaluation focused on core frontend fundamentals: building structured pages in HTML, styling layouts with CSS (inline, internal, and external), and adding interactivity through JavaScript and the DOM.</p>
+    <h3>Example</h3>
+    <pre>const status = document.querySelector("#status");
+document.querySelector("#btn").addEventListener("click", () => {
+  status.textContent = "Action completed";
+});</pre>
+    <h3>Takeaway</h3>
+    <p>HTML provides the structure, CSS handles the layout and visual design, and JavaScript connects everything to user interaction.</p>
+  </section>
+
+  <section id="eval2" hidden>
+    <h2>Evaluation 2: Node.js</h2>
+    <h3>Overview</h3>
+    <p>Node.js lets JavaScript run outside the browser on a server. Using <code>npm</code> (Node Package Manager), we manage dependencies in <code>package.json</code> and build web servers quickly with Express.js.</p>
+    <h3>Non-Blocking Event Loop</h3>
+    <p>Node handles multiple requests concurrently on a single main thread by offloading slow I/O operations (like file reads or database queries) and processing their callbacks once ready.</p>
+    <h3>Express Route Example</h3>
+    <pre>const express = require("express");
+const app = express();
+
+app.get("/api/tickets", (req, res) => {
+  res.json({ message: "Available tickets loaded" });
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));</pre>
+    <h3>Takeaway</h3>
+    <p>Combining Express routes, JSON payloads, and middleware creates a clean API layer between the frontend and the database.</p>
+  </section>
+
+  <section id="eval3" hidden>
+    <h2>Evaluation 3: React JS</h2>
+    <h3>Overview</h3>
+    <p>React simplifies building interactive interfaces by breaking the UI into reusable components. Instead of manually updating DOM nodes, we update state and React re-renders only what changed.</p>
+    <h3>Props and State</h3>
+    <p>Props pass read-only data from parent to child components, while <code>useState</code> manages data that changes inside a component over time.</p>
+    <h3>Example</h3>
+    <pre>function Greeting({ name }) {
+  return &lt;h2&gt;Welcome, {name}&lt;/h2&gt;;
+}
+
+function App() {
+  return &lt;Greeting name="Adarsh" /&gt;;
+}</pre>
+    <h3>Takeaway</h3>
+    <p>Component-based design makes larger web apps easier to organize, debug, and connect with a Node.js backend.</p>
+  </section>
+</main>
+
+<script>
+  const menu = document.getElementById("menu");
+  const navButtons = menu.querySelectorAll("[data-p]");
+  const allTriggers = document.querySelectorAll("[data-p]");
+  const sections = document.querySelectorAll("main section");
+
+  function showSection(id) {
+    sections.forEach((sec) => {
+      sec.hidden = sec.id !== id;
+    });
+    navButtons.forEach((btn) => {
+      btn.classList.toggle("on", btn.getAttribute("data-p") === id);
+    });
+    menu.hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  allTriggers.forEach((el) => {
+    el.addEventListener("click", () => showSection(el.getAttribute("data-p")));
+  });
+
+  document.getElementById("open").addEventListener("click", () => {
+    menu.hidden = false;
+  });
+
+  document.getElementById("close").addEventListener("click", () => {
+    menu.hidden = true;
+  });
+
+  showSection("home");
+</script>
+
+</body>
+</html>
